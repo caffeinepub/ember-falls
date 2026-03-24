@@ -1,0 +1,113 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Ember Falls dark game palette */
+    --background: 0.09 0.006 250;
+    --foreground: 0.96 0 0;
+    --card: 0.13 0.012 252;
+    --card-foreground: 0.96 0 0;
+    --popover: 0.13 0.012 252;
+    --popover-foreground: 0.96 0 0;
+    --primary: 0.65 0.22 42;
+    --primary-foreground: 0.98 0 0;
+    --secondary: 0.19 0.014 252;
+    --secondary-foreground: 0.96 0 0;
+    --muted: 0.16 0.012 252;
+    --muted-foreground: 0.72 0.014 252;
+    --accent: 0.65 0.22 42;
+    --accent-foreground: 0.98 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.22 0.014 252;
+    --input: 0.22 0.014 252;
+    --ring: 0.65 0.22 42;
+    --chart-1: 0.72 0.1 65;
+    --chart-2: 0.65 0.22 42;
+    --chart-3: 0.6 0.08 252;
+    --chart-4: 0.55 0.14 303;
+    --chart-5: 0.45 0.06 252;
+    --sidebar: 0.13 0.012 252;
+    --sidebar-foreground: 0.96 0 0;
+    --sidebar-primary: 0.65 0.22 42;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.19 0.014 252;
+    --sidebar-accent-foreground: 0.96 0 0;
+    --sidebar-border: 0.22 0.014 252;
+    --sidebar-ring: 0.65 0.22 42;
+
+    /* Custom game tokens */
+    --ember-orange: 0.65 0.22 42;
+    --ember-orange-hover: 0.68 0.22 42;
+    --gold: 0.72 0.1 65;
+    --silver: 0.72 0.01 252;
+    --bronze: 0.6 0.09 50;
+    --header-bg: 0.12 0.012 252;
+    --card-border: 0.22 0.014 252;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Barlow", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer utilities {
+  .text-ember {
+    color: oklch(var(--ember-orange));
+  }
+  .bg-ember {
+    background-color: oklch(var(--ember-orange));
+  }
+  .border-ember {
+    border-color: oklch(var(--ember-orange));
+  }
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+  .text-silver {
+    color: oklch(var(--silver));
+  }
+  .text-bronze {
+    color: oklch(var(--bronze));
+  }
+  .bg-card-surface {
+    background-color: oklch(var(--card));
+  }
+  .border-card {
+    border-color: oklch(var(--card-border));
+  }
+  .glow-ember {
+    box-shadow: 0 0 20px oklch(var(--ember-orange) / 0.4), 0 4px 16px
+      oklch(0 0 0 / 0.5);
+  }
+  .glow-gold {
+    box-shadow: 0 0 16px oklch(var(--gold) / 0.5);
+  }
+}
